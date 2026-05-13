@@ -1,0 +1,32 @@
+---
+- name: Setup Consul and Nginx Environment
+  hosts: consul_servers
+  become: yes
+  tasks:
+    - name: Update system and install Nginx
+      apt:
+        name: ["nginx", "curl", "unzip"]
+        state: present
+        update_cache: yes
+
+    - name: Create Consul configuration directory
+      file:
+        path: /etc/consul.d
+        state: directory
+        mode: '0755'
+
+    - name: Deploy Consul Main Config
+      copy:
+        src: ../consul-configs/consul.hcl
+        dest: /etc/consul.d/consul.hcl
+
+    - name: Deploy Backend Service Definition
+      copy:
+        src: ../consul-configs/backend.hcl
+        dest: /etc/consul.d/backend.hcl
+
+    - name: Start Nginx service
+      service:
+        name: nginx
+        state: started
+        enabled: yes
