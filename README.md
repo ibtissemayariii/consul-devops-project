@@ -17,7 +17,8 @@ This project follows the industry-standard workflow:
 ---
 
 ## 🏗️ Architecture Workflow
-The project is built around the architecture shown in **image_3c2338.png**:
+The project is built around the architecture shown in **image_3c2338.png**:<img width="1000" height="827" alt="image" src="https://github.com/user-attachments/assets/a2eda88b-051c-4c0f-b300-5fd8b388d955" />
+
 
 
 *   **Step 1 (Terraform)**: Provisions the EC2 instances and Security Groups in the cloud.
